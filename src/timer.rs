@@ -136,7 +136,7 @@ impl TimerEnv for Timer {
             }
         }
         let values = vyges_est::sim::constant_pins_constrained(db, &liberty, &constraints).map_err(|e| format!("constant propagation: {e}"))?;
-        env.constants = vyges_rsz::env::constants_by_name(values);
+        env.constants = vyges_rsz::env::constants_by_name(values).into();
         let propagated = !s.propagated.is_empty();
         // The link scene's graph is the design's; every scene's slack is asked of its own.
         let link = libs.link_scene.unwrap_or(0);
