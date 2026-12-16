@@ -39,8 +39,8 @@ impl Timer {
         }
         for (k, text) in self.liberties.iter().enumerate() {
             let group = vyges_sta::liberty_parse::parse(text)?;
-            if group.simple.iter().any(|(n, _)| n.starts_with("k_")) || group.groups_of("scaling_factors").next().is_some() {
-                return Err("liberty k_ scale factors are not modelled".into());
+            if !group.scale_factors_are_one() {
+                return Err("liberty k_ scale factors that change a value are not modelled".into());
             }
             let lib = Library::read(&group)?;
             let corner = self.liberty_corners.get(k).cloned().flatten();
